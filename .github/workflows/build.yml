@@ -55,13 +55,14 @@ jobs:
           }
           EOF
           python3 -c '
-          manifest = """<manifest xmlns:android="http://android.com">
-              <uses-permission android:name="android.permission.INTERNET" />
-              <application android:label="Greater Nepal TV" android:usesCleartextTraffic="true">
-                  <activity android:name=".MainActivity" android:exported="true">
+          c = chr(58)
+          manifest = f"""<manifest xmlns{c}android="http://android.com">
+              <uses-permission android{c}name="android.permission.INTERNET" />
+              <application android{c}label="Greater Nepal TV" android{c}usesCleartextTraffic="true">
+                  <activity android{c}name=".MainActivity" android{c}exported="true">
                       <intent-filter>
-                          <action android:name="android.intent.action.MAIN" />
-                          <category android:name="android.intent.category.LAUNCHER" />
+                          <action android{c}name="android.intent.action.MAIN" />
+                          <category android{c}name="android.intent.category.LAUNCHER" />
                       </intent-filter>
                   </activity>
               </application>
