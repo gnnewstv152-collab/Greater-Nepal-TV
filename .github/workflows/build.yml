@@ -1,5 +1,5 @@
 
-name: Build Greater Nepal TV APK
+name: name: Build Greater Nepal TV APK
 on: [push, workflow_dispatch]
 
 jobs:
@@ -12,12 +12,9 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
       - name: Build APK
         run: |
           mkdir -p app/src/main/java/com/greaternepal/tv
-          mkdir -p app/src/main/res/values
           echo "buildscript { repositories { google(); mavenCentral() } dependencies { classpath 'com.android.tools.build:gradle:8.2.0' } }" > build.gradle
           echo "allprojects { repositories { google(); mavenCentral() } }" >> build.gradle
           echo "include ':app'" > settings.gradle
@@ -85,4 +82,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Greater-Nepal-TV-App
-          path: app/build/outputs/apk
+          path: app/build/outputs/apk/debug/app-debug.apk
