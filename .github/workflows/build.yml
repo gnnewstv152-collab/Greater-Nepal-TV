@@ -54,8 +54,8 @@ jobs:
               }
           }
           EOF
-          cat << 'EOF' > app/src/main/AndroidManifest.xml
-          <manifest xmlns:android="http://android.com">
+          python3 -c '
+          manifest = """<manifest xmlns:android="http://android.com">
               <uses-permission android:name="android.permission.INTERNET" />
               <application android:label="Greater Nepal TV" android:usesCleartextTraffic="true">
                   <activity android:name=".MainActivity" android:exported="true">
@@ -65,8 +65,9 @@ jobs:
                       </intent-filter>
                   </activity>
               </application>
-          </manifest>
-          EOF
+          </manifest>"""
+          open("app/src/main/AndroidManifest.xml", "w").write(manifest)
+          '
           cat << 'EOF' > app/src/main/java/com/greaternepal/tv/MainActivity.java
           package com.greaternepal.tv;
           import android.app.Activity;
