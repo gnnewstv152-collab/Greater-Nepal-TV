@@ -1,5 +1,5 @@
 
-name: name: Build Greater Nepal TV APK
+name: Build Greater Nepal TV APK
 on: [push, workflow_dispatch]
 
 jobs:
